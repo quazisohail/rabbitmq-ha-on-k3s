@@ -1,0 +1,53 @@
+replicaCount: 3
+
+## Auto-generate a strong random password and Erlang cookie rather than
+## hardcoding secrets in this file. Retrieved in the Validation section below.
+
+auth:
+  username: admin
+
+podManagementPolicy: Parallel
+
+clustering:
+  partitionHandling: pause_minority
+
+resources:
+  requests:
+    memory: 200Mi
+    cpu: 150m
+  limits:
+    memory: 400Mi
+    cpu: 400m
+
+persistence:
+  enabled: true
+  storageClass: "local-path"
+  size: 250Mi
+  accessModes:
+    - ReadWriteOnce
+
+memoryHighWatermark:
+  enabled: true
+  type: relative
+  value: 0.6
+
+extraConfiguration: |
+  default_queue_type = quorum
+  disk_free_limit.absolute = 50MB
+
+metrics:
+  enabled: false
+
+readinessProbe:
+  enabled: true
+  initialDelaySeconds: 30
+  periodSeconds: 30
+  timeoutSeconds: 20
+
+livenessProbe:
+  enabled: true
+  initialDelaySeconds: 120
+  periodSeconds: 30
+  timeoutSeconds: 20
+
+podAntiAffinityPreset: soft

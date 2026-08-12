@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: rabbitmq-ha-quota
+  namespace: rabbitmq
+spec:
+  hard:
+    requests.cpu: "1500m"        # leaves ~500m of the 2-core node free for k3s system pods
+    requests.memory: "2200Mi"    # leaves ~872Mi of the 3Gi node free for k3s system pods
+    limits.cpu: "1800m"          # leaves ~200m of hard ceiling as an absolute backstop
+    limits.memory: "2800Mi"      # leaves ~272Mi of hard ceiling as an absolute backstop
+    requests.storage: "900Mi"    # leaves ~124Mi of the 1Gi disk budget free
+    persistentvolumeclaims: "4"  # 3 for the StatefulSet + 1 spare for a PVC replacement
+    pods: "6"                    # 3 RabbitMQ pods + headroom for a rolling-update surge pod + a temp test pod
